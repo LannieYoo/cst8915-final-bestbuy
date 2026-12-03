@@ -157,6 +157,10 @@ store-admin
 
 ## Azure Service Choices
 
+All Azure resources of this project are in the resource group `cst8915-final-rg`. Only Cosmos DB is in West US 2 (see [Trade-offs](#trade-offs)). The AKS nodes, disks, load balancer and public IP addresses are in the node resource group that AKS creates.
+
+![resource group cst8915-final-rg with its resources, types and locations](screenshots/azure-resource-group.png)
+
 ### Azure Kubernetes Service (AKS)
 
 - **What it does here**: runs the five containers.
