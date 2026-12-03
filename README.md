@@ -478,3 +478,5 @@ I searched the AKS container logs for the path of an order.
 | Claude | README writing · video editing |
 
 I checked and tested the results myself.
+
+Reference: Anthropic. (2026). *Claude* [Large language model]. https://claude.ai
