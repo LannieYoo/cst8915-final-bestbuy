@@ -393,6 +393,10 @@ Each component repository has its own workflow file, `.github/workflows/ci_cd.ya
 - Each repository has three secrets (`DOCKER_USERNAME`, `DOCKER_PASSWORD`, `KUBE_CONFIG_DATA`) and three variables (`DOCKER_IMAGE_NAME`, `DEPLOYMENT_NAME`, `CONTAINER_NAME`).
 - A change in one component builds and deploys only that component.
 
+The successful run of the store-front pipeline
+
+![GitHub Actions run with Build, Test, Release and Deploy all successful](screenshots/cicd-actions-run.png)
+
 ---
 
 ## Starter Code and My Changes
