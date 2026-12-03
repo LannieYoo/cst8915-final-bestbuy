@@ -524,7 +524,7 @@ The portal dashboard `bestbuy-monitoring` has four charts.
 
 - The rule `orders-queue-backlog` sends an email when more than 3 messages wait in the queue `orders`. It checks every minute.
 - Meaning: orders are coming in, but no employee is handling them.
-- Test: I placed 5 orders and did not process them. The value went to 5, and the alert fired within 2 minutes.
+- Test: I placed 5 orders at 18:11 UTC and did not process them. The value went to 5. I created the rule at 18:28 UTC, and the alert fired at 18:30 UTC, within 2 minutes.
 
 ![the fired alert in the Azure portal](screenshots/monitoring-alert-fired.png)
 
@@ -537,6 +537,10 @@ The portal dashboard `bestbuy-monitoring` has four charts.
 ![the alert shown as Resolved in the Azure portal](screenshots/monitoring-alert-resolved-portal.png)
 
 - The fire time in the portal is my local time (1:30 PM Eastern = 18:30 UTC).
+
+The queue during the test, in my local time (UTC-5): it went up to 5 at 1:10 PM and went back to 0 at 2:00 PM, when I processed the orders. The two small peaks before 1 PM are two earlier single test orders. They left the queue when I opened the Orders page in store-admin.
+
+![queue length going up to 5 and back to 0](screenshots/monitoring-queue-up-and-down.png)
 
 ### Logs
 
