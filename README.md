@@ -199,6 +199,7 @@ store-admin
   - Service Bus: 5 operations per order, so 50,000 operations per month.
   - Cosmos DB: 100 request units (RU) per order, so 1,000,000 RU per month (my test: 2 orders used 107 RU).
   - Logs: about 19.5 MB per hour, so about 14.2 GB per month (measured for one hour).
+- **Not counted**: data transfer between regions and to the internet. It is under 1 GB per month, so the cost is less than 0.10 CAD.
 
 ### Cost for each service
 
@@ -357,6 +358,12 @@ kubectl get service store-front store-admin
 
 5. Open the `EXTERNAL-IP` of `store-front` and of `store-admin` in a browser.
 
+### Result on my AKS cluster
+
+The ConfigMap, the Secret, the five Deployments and the five Services were created. All five pods are Running. `store-front` and `store-admin` have a public IP address.
+
+![kubectl apply, pods and services on AKS](screenshots/aks-deploy-pods-services.png)
+
 ### Where the settings are
 
 - **ConfigMap `bestbuy-config`**: the settings that are not secret, such as host names, ports, the queue name and the database name.
@@ -393,7 +400,7 @@ Each component repository has its own workflow file, `.github/workflows/ci_cd.ya
 ### Starter code I reused
 
 - The five components of the Algonquin Pet Store (On Steroids) from Lab 8: [ramymohamed10/26F_CST8915_Lab8](https://github.com/ramymohamed10/26F_CST8915_Lab8)
-- The GitHub Actions workflow file from Lab 9.
+- The GitHub Actions workflow file from Lab 9: [ramymohamed10/26F_Lab9_CST8915](https://github.com/ramymohamed10/26F_Lab9_CST8915)
 - The first commit of each component repository is the starter code with no changes.
 - I did not use ai-service, virtual-customer and virtual-worker.
 
