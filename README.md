@@ -499,6 +499,10 @@ The portal dashboard `bestbuy-monitoring` has four charts.
 
 ![the resolved alert email](screenshots/monitoring-alert-resolved-email.png)
 
+![the alert shown as Resolved in the Azure portal](screenshots/monitoring-alert-resolved-portal.png)
+
+- The fire time in the portal is my local time (1:30 PM Eastern = 18:30 UTC).
+
 ### Logs
 
 I searched the AKS container logs for the path of an order.
