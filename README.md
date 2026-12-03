@@ -57,32 +57,32 @@ Purple is on my computer. Blue is the setup on Azure and GitHub. Green is the ru
 ## Architecture
 
 ```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 30, "rankSpacing": 45, "padding": 6}, "themeVariables": {"fontSize": "15px"}}}%%
-flowchart LR
-    CU([Customer])
-    EM([Employee])
-    MA([Manager])
+%%{init: {"flowchart": {"nodeSpacing": 40, "rankSpacing": 50, "padding": 10}, "themeVariables": {"fontSize": "18px"}}}%%
+flowchart TB
+    CU(["<b>Customer</b>"])
+    EM(["<b>Employee</b>"])
     subgraph AKS["AKS cluster: bestbuy-aks"]
-        SF["store-front"]
-        SA["store-admin"]
-        OS["order-service"]
-        PS["product-service"]
-        MS["makeline-service"]
+        SF["<b>store-front</b>"]
+        SA["<b>store-admin</b>"]
+        PS["<b>product-service</b>"]
+        OS["<b>order-service</b>"]
+        MS["<b>makeline-service</b>"]
     end
-    SB[("Azure Service Bus<br/>queue: orders")]
-    DB[("Azure Cosmos DB for MongoDB<br/>orders and their status")]
-    EH[("Azure Event Hubs<br/>order-events")]
-    ASA["Azure Stream Analytics<br/>sales by product<br/>5-minute window"]
-    BL[("Azure Blob Storage<br/>analytics-results")]
+    SB[("<b>Azure Service Bus</b><br/>queue: orders")]
+    EH[("<b>Azure Event Hubs</b><br/>order-events")]
+    DB[("<b>Azure Cosmos DB for MongoDB</b><br/>orders and their status")]
+    ASA["<b>Azure Stream Analytics</b><br/>sales by product<br/>5-minute window"]
+    BL[("<b>Azure Blob Storage</b><br/>analytics-results")]
+    MA(["<b>Manager</b>"])
     CU --> SF
-    SF -->|"get products"| PS
+    EM --> SA
     SF -->|"place order"| OS
+    SF -->|"get products"| PS
+    SA -->|"get products"| PS
+    SA -->|"fetch and complete orders"| MS
     OS -->|"order message"| SB
     SB -->|"receive"| MS
     MS -->|"save and update"| DB
-    EM --> SA
-    SA -->|"fetch and complete orders"| MS
-    SA -->|"get products"| PS
     OS -->|"one event per item"| EH
     EH --> ASA
     ASA --> BL
@@ -93,9 +93,10 @@ flowchart LR
     class SF,SA,OS,PS,MS app
     class SB,DB,EH,ASA,BL managed
     class CU,EM,MA person
+    style AKS fill:#FBFAFF,stroke:#6741D9,stroke-width:2px,color:#2B1A66
 ```
 
-Purple is my application in AKS. Blue is an Azure managed service. Azure Monitor (Extra) watches the AKS cluster, Service Bus, Event Hubs and Stream Analytics.
+Purple is my application in AKS. Blue is an Azure managed service. Green is a person. Azure Monitor (Extra) watches the AKS cluster, Service Bus, Event Hubs and Stream Analytics.
 
 ### Components
 
