@@ -549,6 +549,17 @@ I searched the AKS container logs for the path of an order.
 - order-service: `Order events sent to Event Hubs`
 - makeline-service: `message received`, then `Inserted 1 documents into database`, then `Matched 1 documents and updated 1 documents.`
 
+The query in Log Analytics (table `ContainerLogV2`)
+
+```kusto
+ContainerLogV2
+| where TimeGenerated > ago(24h)
+| where ContainerName in ("order-service", "makeline-service")
+| where LogMessage has_any ("Order events sent", "message received", "Inserted", "Matched")
+| project TimeGenerated, ContainerName, LogMessage
+| order by TimeGenerated asc
+```
+
 ![log query result with nine rows](screenshots/monitoring-logs.png)
 
 ### What I did not do
