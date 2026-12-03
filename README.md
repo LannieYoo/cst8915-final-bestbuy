@@ -430,6 +430,22 @@ The successful run of the store-front pipeline
 
 ![GitHub Actions run with Build, Test, Release and Deploy all successful](screenshots/cicd-actions-run.png)
 
+### The pipeline with a real change
+
+To check the whole pipeline, I made one small change in store-front and pushed it.
+
+1. **Change**: in `src/components/TopNav.vue`, the menu text `Products` became `Shop Electronics` (commit [`29674c7`](https://github.com/LannieYoo/bestbuy-store-front/commit/29674c7)).
+2. **Run**: the push started the workflow. Build, Test, Release and Deploy all passed in 1 minute 30 seconds.
+3. **Result**: AKS started a new store-front pod with the new image. After a page refresh, the store shows the new menu text. I did not run any command by hand.
+
+The run started by the change
+
+![GitHub Actions run for the menu change, all four jobs successful](screenshots/cicd-change-actions-run.png)
+
+The store after the run, with the menu **Shop Electronics**
+
+![store-front on AKS showing the new menu text Shop Electronics](screenshots/cicd-change-store-front.png)
+
 ---
 
 ## Starter Code and My Changes
@@ -446,6 +462,7 @@ The successful run of the store-front pipeline
 - **order-service**: added the code that sends order events to Azure Event Hubs (`plugins/eventhub.js`, `routes/root.js`). If the events fail, the order still works.
 - **product-service**: replaced the 10 pet products with 10 electronics products (`src/data.rs`).
 - **store-front and store-admin**: added 10 pictures for the electronics products.
+- **store-front**: changed the menu text `Products` to `Shop Electronics`, to test the pipeline.
 - **Deployment Files**: removed the RabbitMQ and MongoDB StatefulSets and connected the app to Azure Service Bus and Cosmos DB. Moved the settings into a ConfigMap and a Secret.
 - **Workflows**: used the Lab 9 workflow in the five component repositories. I changed only a variable name and some comments.
 - **Analytics**: the Stream Analytics query, input and output.
