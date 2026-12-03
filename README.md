@@ -267,6 +267,24 @@ All Azure resources of this project are in the resource group `cst8915-final-rg`
   [Cosmos DB](https://azure.microsoft.com/en-ca/pricing/details/cosmos-db/serverless/),
   [Azure Monitor](https://azure.microsoft.com/en-ca/pricing/details/monitor/)
 
+### Check with the Pricing Calculator
+
+I entered the three largest items in the Azure Pricing Calculator (CAD, Canada Central). The numbers are the same as in the table.
+
+| Item | Calculator settings | Calculator (CAD) | My table (CAD) |
+| --- | --- | ---: | ---: |
+| AKS nodes | Free tier (No SLA), Linux, D2as v4, 2 VMs x 730 hours, pay as you go | 223.63 | 223.63 |
+| AKS node OS disks | Premium SSD P10 (128 GB), 2 disks | 56.44 | 56.44 |
+| Stream Analytics | Standard V2, 1/3 streaming unit x 730 hours | 131.22 | 131.22 |
+
+AKS nodes and node disks
+
+![Pricing Calculator for AKS: nodes 223.63 and disks 56.44 CAD per month](screenshots/cost-calculator-aks.png)
+
+Stream Analytics
+
+![Pricing Calculator for Stream Analytics: 131.22 CAD per month](screenshots/cost-calculator-stream-analytics.png)
+
 ---
 
 ## Business Analytics
