@@ -296,6 +296,10 @@ GROUP BY productId, TumblingWindow(minute, 5)
 - `TumblingWindow(minute, 5)`: 5-minute windows that do not overlap.
 - `GROUP BY productId`: one row for each product in each window.
 
+The Stream Analytics job with its input, output and query
+
+![Stream Analytics job: input order-events, output sales-output and the query](screenshots/analytics-stream-analytics-job.png)
+
 ### How I know the result is correct
 
 I placed five test orders with known items. I calculated the expected numbers by hand, and then I compared them with the result file.
@@ -325,6 +329,11 @@ Expected numbers and the real result (window end 18:15 UTC)
 
 - All six rows match.
 - The same numbers show in other places: the order-service logs show 9 events sent, and Stream Analytics shows 9 input events and 6 output rows.
+- A second check: order 91168 (TV x 1, headphones x 2, laptop x 3) gave three rows in the 19:25 UTC window: 700, 500 and 3000. These match the order.
+
+Stream Analytics input events (9) and output rows (6)
+
+![Stream Analytics input events and output events](screenshots/analytics-input-output-events.png)
 
 The result file in Blob Storage
 
@@ -446,6 +455,8 @@ The successful run of the store-front pipeline
 - **The challenge**: I wanted all services in Canada Central. But my student subscription allows only some regions, and not every service works in every allowed region.
 - **What I tried**: before I created anything, I checked each service. For Cosmos DB, I ran `az cosmosdb locations list` to see which regions my subscription can use.
 - **What the result told me**: Canada Central was False and West US 2 was True. So I put only Cosmos DB in West US 2. Checking first saved me from creating the resources twice.
+
+![Cosmos DB regions for my subscription](screenshots/troubleshooting-cosmos-regions.png)
 
 ### The analytics result container was empty
 
