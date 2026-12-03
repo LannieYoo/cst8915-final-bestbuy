@@ -495,6 +495,10 @@ The portal dashboard `bestbuy-monitoring` has four charts.
 
 ![the alert email](screenshots/monitoring-alert-email.png)
 
+- Then I processed the 5 orders in store-admin. The queue went back to 0, and the alert was resolved at 19:06 UTC. A second email came.
+
+![the resolved alert email](screenshots/monitoring-alert-resolved-email.png)
+
 ### Logs
 
 I searched the AKS container logs for the path of an order.
