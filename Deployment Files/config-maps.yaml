@@ -1,0 +1,26 @@
+# Settings that are not secret.
+# Keys and passwords are in secrets.yaml (see secrets.example.yaml).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: bestbuy-config
+data:
+  # Azure Service Bus (message broker)
+  ORDER_QUEUE_HOSTNAME: "sb8915finalhry.servicebus.windows.net" # used by order-service
+  ORDER_QUEUE_URI: "amqps://sb8915finalhry.servicebus.windows.net" # used by makeline-service
+  ORDER_QUEUE_PORT: "5671"
+  ORDER_QUEUE_TRANSPORT: "tls"
+  ORDER_QUEUE_NAME: "orders"
+  ORDER_QUEUE_RECONNECT_LIMIT: "10"
+  ORDER_QUEUE_SENDER_NAME: "sender" # access policy with the Send right
+  ORDER_QUEUE_LISTENER_NAME: "listener" # access policy with the Listen right
+
+  # Azure Cosmos DB for MongoDB (database)
+  ORDER_DB_API: "mongodb"
+  ORDER_DB_URI: "mongodb://cosmos8915finalhry.mongo.cosmos.azure.com:10255/?retryWrites=false"
+  ORDER_DB_NAME: "orderdb"
+  ORDER_DB_COLLECTION_NAME: "orders"
+  ORDER_DB_USERNAME: "cosmos8915finalhry"
+
+  # Azure Event Hubs (order events for analytics)
+  EVENTHUB_NAME: "order-events"
