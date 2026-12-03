@@ -115,6 +115,26 @@ Purple is my application in AKS. Blue is an Azure managed service. Green is a pe
 
 The queue is between the two services. If the employee side is not running, the orders wait in the queue and are not lost.
 
+### One order through the deployed system
+
+Order 91168: 55-inch 4K Smart TV x 1, Wireless Noise-Cancelling Headphones x 2, 15-inch Laptop x 3 (total 4200).
+
+1. The customer submits the order in store-front.
+
+![store-front: order submitted](screenshots/order-1-submitted.png)
+
+2. The employee opens Orders in store-admin. makeline-service took the waiting orders from the queue and saved them in Cosmos DB. Status 0 means Pending.
+
+![store-admin: orders with status 0](screenshots/order-2-admin-orders.png)
+
+3. The employee completes order 91168.
+
+![store-admin: order 91168 processed](screenshots/order-3-completed.png)
+
+4. In Cosmos DB, the order document now has `"status": 2` (Complete).
+
+![Cosmos DB Data Explorer: order 91168 with status 2](screenshots/order-4-cosmos-db.png)
+
 ### Analytics flow
 
 1. order-service sends one event for each item in an order to the event hub `order-events`.
