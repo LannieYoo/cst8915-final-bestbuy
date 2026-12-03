@@ -22,7 +22,7 @@ The YouTube link will be added here after the recording.
 1. Start from the Algonquin Pet Store (On Steroids) code from Lab 8. I made one main repository and five component repositories.
 2. Change the code on my computer: electronics products, and order events for analytics. Test it with Docker.
 3. Write the Kubernetes files: one ConfigMap, one Secret, five Deployments and five Services.
-4. Create the Azure services: Service Bus, Cosmos DB, Event Hubs, Stream Analytics, Blob Storage and AKS. I checked the regions and quotas first.
+4. Create the Azure services: Service Bus, Cosmos DB, Event Hubs, Stream Analytics, Blob Storage and AKS. Before I created them, I checked with the Azure CLI which regions and VM sizes my subscription allows.
 5. Test the connections: run the containers on my computer against Service Bus and Cosmos DB, and place one order.
 6. Push the five images to Docker Hub and deploy the app to AKS.
 7. Add a GitHub Actions pipeline to each of the five components.
@@ -115,6 +115,24 @@ Purple is my application in AKS. Blue is an Azure managed service. Green is a pe
 
 The queue is between the two services. If the employee side is not running, the orders wait in the queue and are not lost.
 
+### Analytics flow
+
+1. order-service sends one event for each item in an order to the event hub `order-events`.
+2. The Stream Analytics job adds up the units and the revenue for each product in every 5-minute window.
+3. The result is saved in the Blob Storage container `analytics-results`, one JSON line per row.
+
+### The store running on AKS
+
+The address bar shows the public IP address of each AKS service.
+
+store-front
+
+![store-front with 10 electronics products](screenshots/store-front.png)
+
+store-admin
+
+![store-admin product list](screenshots/store-admin.png)
+
 ### One order through the deployed system
 
 Order 91168: 55-inch 4K Smart TV x 1, Wireless Noise-Cancelling Headphones x 2, 15-inch Laptop x 3 (total 4200).
@@ -134,24 +152,6 @@ Order 91168: 55-inch 4K Smart TV x 1, Wireless Noise-Cancelling Headphones x 2, 
 4. In Cosmos DB, the order document now has `"status": 2` (Complete).
 
 ![Cosmos DB Data Explorer: order 91168 with status 2](screenshots/order-4-cosmos-db.png)
-
-### Analytics flow
-
-1. order-service sends one event for each item in an order to the event hub `order-events`.
-2. The Stream Analytics job adds up the units and the revenue for each product in every 5-minute window.
-3. The result is saved in the Blob Storage container `analytics-results`, one JSON line per row.
-
-### The store running on AKS
-
-The address bar shows the public IP address of each AKS service.
-
-store-front
-
-![store-front with 10 electronics products](screenshots/store-front.png)
-
-store-admin
-
-![store-admin product list](screenshots/store-admin.png)
 
 ---
 
@@ -422,7 +422,7 @@ The ConfigMap, the Secret, the five Deployments and the five Services were creat
 
 ---
 
-## Components
+## Components and CI/CD
 
 | Component | Source code | Docker Hub image | Successful GitHub Actions run |
 | --- | --- | --- | --- |
@@ -523,14 +523,14 @@ The portal dashboard `bestbuy-monitoring` has four charts.
 ### Alert
 
 - The rule `orders-queue-backlog` sends an email when more than 3 messages wait in the queue `orders`. It checks every minute.
-- Meaning: orders are coming in, but no employee is handling them.
-- Test: I placed 5 orders at 18:11 UTC and did not process them. The value went to 5. I created the rule at 18:28 UTC, and the alert fired at 18:30 UTC, within 2 minutes.
+- Meaning: orders are coming in, but no employee is looking at them.
+- Test: I used the five test orders from Business Analytics (18:11 UTC). Nobody opened store-admin, so they waited in the queue and the value went to 5. I created the rule at 18:28 UTC, and the alert fired at 18:30 UTC, within 2 minutes.
 
 ![the fired alert in the Azure portal](screenshots/monitoring-alert-fired.png)
 
 ![the alert email](screenshots/monitoring-alert-email.png)
 
-- Then I processed the 5 orders in store-admin. The queue went back to 0, and the alert was resolved at 19:06 UTC. A second email came.
+- Then I opened the Orders page in store-admin. makeline-service took the 5 orders from the queue and saved them in Cosmos DB. The queue went back to 0, and the alert was resolved at 19:06 UTC. A second email came.
 
 ![the resolved alert email](screenshots/monitoring-alert-resolved-email.png)
 
@@ -538,7 +538,7 @@ The portal dashboard `bestbuy-monitoring` has four charts.
 
 - The fire time in the portal is my local time (1:30 PM Eastern = 18:30 UTC).
 
-The queue during the test, in my local time (UTC-5): it went up to 5 at 1:10 PM and went back to 0 at 2:00 PM, when I processed the orders. The two small peaks before 1 PM are two earlier single test orders. They left the queue when I opened the Orders page in store-admin.
+The queue during the test, in my local time (UTC-5): it went up to 5 at 1:10 PM and went back to 0 at 2:00 PM, when I opened the Orders page in store-admin. The two small peaks before 1 PM are two earlier single test orders. They left the queue when I opened the Orders page in store-admin.
 
 ![queue length going up to 5 and back to 0](screenshots/monitoring-queue-up-and-down.png)
 
