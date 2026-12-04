@@ -13,7 +13,7 @@ This is a course project. It is not affiliated with Best Buy.
 
 ## Manager Pitch Video
 
-The YouTube link will be added here after the recording.
+YouTube: [https://youtu.be/cuUNdOQd2MU](https://youtu.be/cuUNdOQd2MU)
 
 ---
 
@@ -481,6 +481,7 @@ The store after the run, with the menu **Shop Electronics**
 - **product-service**: replaced the 10 pet products with 10 electronics products (`src/data.rs`).
 - **store-front and store-admin**: added 10 pictures for the electronics products.
 - **store-front**: changed the menu text `Products` to `Shop Electronics`, to test the pipeline.
+- **store-front**: changed the menu text `Cart` to `My Cart` in the pitch video, to show the pipeline in action (commit [`fcf93f9`](https://github.com/LannieYoo/bestbuy-store-front/commit/fcf93f9), [run 47229513723](https://github.com/LannieYoo/bestbuy-store-front/actions/runs/47229513723)).
 - **Deployment Files**: removed the RabbitMQ and MongoDB StatefulSets and connected the app to Azure Service Bus and Cosmos DB. Moved the settings into a ConfigMap and a Secret.
 - **Workflows**: used the Lab 9 workflow in the five component repositories. I changed only a variable name and some comments.
 - **Analytics**: the Stream Analytics query, input and output.
